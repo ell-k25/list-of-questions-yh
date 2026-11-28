@@ -1,40 +1,65 @@
+
 import { useState } from "react";
 import styles from "./styles.module.css";
 
-const complexityOptions = ["1–3", "4–6", "7–8", "9–10"];
+const complexityOptions = [
+  { label: "1–3", value: [1, 2, 3] },
+  { label: "4–6", value: [4, 5, 6] },
+  { label: "7–8", value: [7, 8] },
+  { label: "9–10", value: [9, 10] },
+];
+
 const ratingOptions = [1, 2, 3, 4, 5];
 const statusOptions = ["Изученные", "Не изученные", "Все"];
 
-const Sidebar = ({ specializations = [], skills = [] }) => {
-  const [selectedSpecializations, setSelectedSpecializations] = useState([]);
-  const [selectedSkills, setSelectedSkills] = useState([]);
-  const [selectedComplexity, setSelectedComplexity] = useState("");
-  const [selectedRating, setSelectedRating] = useState(null);
+const Sidebar = ({
+  specializations = [],
+  skills = [],
+  filters,
+  onChange,
+}) => {
   const [selectedStatus, setSelectedStatus] = useState("Все");
-
-  const [showAllSpecializations, setShowAllSpecializations] = useState(false);
+  const [showAllSpecializations, setShowAllSpecializations] =
+    useState(false);
   const [showAllSkills, setShowAllSkills] = useState(false);
 
-  // Выбор нескольких значений
-  const toggleOption = (id, selected, setSelected) => {
-    setSelected((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
+  const updateFilter = (name, value) => {
+    onChange((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const toggleOption = (name, id) => {
+    const currentValues = filters[name] || [];
+
+    const newValues = currentValues.includes(id)
+      ? currentValues.filter((item) => item !== id)
+      : [...currentValues, id];
+
+    updateFilter(name, newValues);
   };
 
   const visibleSpecializations = showAllSpecializations
     ? specializations
     : specializations.slice(0, 5);
 
-  const visibleSkills = showAllSkills ? skills : skills.slice(0, 8);
+  const visibleSkills = showAllSkills
+    ? skills
+    : skills.slice(0, 8);
 
   return (
     <aside className={styles.sidebar}>
-
       <div className={styles.search}>
-        <input type="text" placeholder="Введите запрос..." />
+        <input
+          type="text"
+          placeholder="Введите запрос..."
+          value={filters.titleOrDescription}
+          onChange={(event) =>
+            updateFilter("titleOrDescription", event.target.value)
+          }
+        />
       </div>
-
 
       <div className={styles.filterGroup}>
         <h4>Специализации</h4>
@@ -45,15 +70,11 @@ const Sidebar = ({ specializations = [], skills = [] }) => {
               key={item.id}
               type="button"
               className={`${styles.filterButton} ${
-                selectedSpecializations.includes(item.id) ? styles.active : ""
+                filters.specializationId.includes(item.id)
+                  ? styles.active
+                  : ""
               }`}
-              onClick={() =>
-                toggleOption(
-                  item.id,
-                  selectedSpecializations,
-                  setSelectedSpecializations,
-                )
-              }
+              onClick={() => toggleOption("specializationId", item.id)}
             >
               {item.title}
             </button>
@@ -64,7 +85,9 @@ const Sidebar = ({ specializations = [], skills = [] }) => {
           <button
             type="button"
             className={styles.showAll}
-            onClick={() => setShowAllSpecializations((prev) => !prev)}
+            onClick={() =>
+              setShowAllSpecializations((prev) => !prev)
+            }
           >
             {showAllSpecializations ? "Скрыть" : "Посмотреть все"}
           </button>
@@ -80,11 +103,9 @@ const Sidebar = ({ specializations = [], skills = [] }) => {
               key={item.id}
               type="button"
               className={`${styles.filterButton} ${
-                selectedSkills.includes(item.id) ? styles.active : ""
+                filters.skills.includes(item.id) ? styles.active : ""
               }`}
-              onClick={() =>
-                toggleOption(item.id, selectedSkills, setSelectedSkills)
-              }
+              onClick={() => toggleOption("skills", item.id)}
             >
               {item.title}
             </button>
@@ -106,23 +127,30 @@ const Sidebar = ({ specializations = [], skills = [] }) => {
         <h4>Уровень сложности</h4>
 
         <div className={styles.filterOptions}>
-          {complexityOptions.map((item) => (
-            <button
-              key={item}
-              type="button"
-              className={`${styles.filterButton} ${
-                selectedComplexity === item ? styles.active : ""
-              }`}
-              onClick={() =>
-                setSelectedComplexity(selectedComplexity === item ? "" : item)
-              }
-            >
-              {item}
-            </button>
-          ))}
+          {complexityOptions.map((item) => {
+            const isActive =
+              filters.complexity.join(",") === item.value.join(",");
+
+            return (
+              <button
+                key={item.label}
+                type="button"
+                className={`${styles.filterButton} ${
+                  isActive ? styles.active : ""
+                }`}
+                onClick={() =>
+                  updateFilter(
+                    "complexity",
+                    isActive ? [] : item.value
+                  )
+                }
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </div>
       </div>
-
 
       <div className={styles.filterGroup}>
         <h4>Рейтинг</h4>
@@ -133,10 +161,13 @@ const Sidebar = ({ specializations = [], skills = [] }) => {
               key={item}
               type="button"
               className={`${styles.filterButton} ${
-                selectedRating === item ? styles.active : ""
+                filters.rate.includes(item) ? styles.active : ""
               }`}
               onClick={() =>
-                setSelectedRating(selectedRating === item ? null : item)
+                updateFilter(
+                  "rate",
+                  filters.rate.includes(item) ? [] : [item]
+                )
               }
             >
               {item}

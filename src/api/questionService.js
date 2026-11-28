@@ -10,24 +10,25 @@ export const getQuestions = async ({
   specializationId,
   signal,
 } = {}) => {
-  const response = await api.get('/questions/public-questions', {
+  const response = await api.get("/questions/public-questions", {
     params: {
       page,
       limit,
-      titleOrDescription,
-      skills,
-      complexity,
-      rate,
-      specializationId,
-    },
-    paramsSerializer: {
-      indexes: null,
+      titleOrDescription: titleOrDescription || undefined,
+      skills: skills?.length ? skills.join(",") : undefined,
+      complexity: complexity?.length
+        ? complexity.join(",")
+        : undefined,
+      rate: rate?.length ? rate.join(",") : undefined,
+      specializationId: specializationId?.length
+        ? specializationId.join(",")
+        : undefined,
     },
     signal,
-  })
+  });
 
-  return response.data
-}
+  return response.data;
+};
 
 export const getSpecializations = async ({
   page = 1,

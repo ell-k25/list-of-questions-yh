@@ -1,53 +1,118 @@
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import QuestionsList from "../components/QuestionsList/QuestionsList";
 import { useQuestions } from "../hooks/useQuestions";
 import Pagination from "../components/Pagination/Pagination";
 import { useFiltersData } from "../hooks/useFiltersData";
-
-import styles from "./styles.module.css";
 import Sidebar from "../components/Sidebar/Sidebar";
 
-const EMPTY_FILTERS = {};
+import styles from "./styles.module.css";
+import QuestionsSkeleton from "../components/QuestionsSkeleton/QuestionsSkeleton";
+import SidebarSkeleton from "../components/SidebarSkeleton/SidebarSkeleton";
+
+const initialFilters = {
+  titleOrDescription: "",
+  specializationId: [],
+  skills: [],
+  complexity: [],
+  rate: [],
+};
 
 const QuestionsPage = () => {
   const [page, setPage] = useState(1);
+  const [filters, setFilters] = useState(initialFilters);
+
+  const [debouncedSearch, setDebouncedSearch] = useState(
+    filters.titleOrDescription,
+  );
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(filters.titleOrDescription);
+      setPage(1);
+    }, 700);
+
+    return () => clearTimeout(timer);
+  }, [filters.titleOrDescription]);
+
+  const filtersForRequest = useMemo(
+    () => ({
+      titleOrDescription: debouncedSearch,
+      specializationId: filters.specializationId,
+      skills: filters.skills,
+      complexity: filters.complexity,
+      rate: filters.rate,
+    }),
+    [
+      debouncedSearch,
+      filters.specializationId,
+      filters.skills,
+      filters.complexity,
+      filters.rate,
+    ],
+  );
+
   const { questions, total, limit, loading, error } = useQuestions(
-    EMPTY_FILTERS,
+    filtersForRequest,
     page,
   );
 
   const {
     specializations,
     skills,
-    loading: filtersLoading,
-    error: filtersError,
+    loading: filtersLoading, // почему подчеркивается красным
+    error: filtersError, // почему подчеркивается красным
   } = useFiltersData();
 
   const totalPages = Math.ceil(total / limit);
 
-  if (loading) return <p>Загрузка запросов...</p>;
-  if (error) return <p>Ошибка: {error}</p>;
+  const handleFiltersChange = (update) => {
+    setFilters(update);
+    setPage(1);
+  };
 
   return (
     <main>
       <div className={styles.page}>
         <div className={styles.content}>
           <div className={styles.questionsColumn}>
-            <h2 className={styles.pageTitle}>Вопросы</h2>
-            <div className={styles.questionsContainer}>
-              <QuestionsList questions={questions} />
-            </div>
+            {loading ? (
+              <QuestionsSkeleton />
+            ) : error ? (
+              <>
+                <h2 className={styles.pageTitle}>Вопросы</h2>
+                <p>Ошибка: {error}</p>
+              </>
+            ) : (
+              <>
+                <h2 className={styles.pageTitle}>Вопросы</h2>
 
-            <div className={styles.paginationWrapper}>
-              <Pagination
-                currentPage={page}
-                total={totalPages}
-                onClickPage={setPage}
-              />
-            </div>
+                <div className={styles.questionsContainer}>
+                  <QuestionsList questions={questions} />
+                </div>
+
+                <div className={styles.paginationWrapper}>
+                  <Pagination
+                    currentPage={page}
+                    total={totalPages}
+                    onClickPage={setPage}
+                  />
+                </div>
+              </>
+            )}
           </div>
 
-          <Sidebar specializations={specializations} skills={skills} />
+          {filtersLoading ? (
+            <SidebarSkeleton />
+          ) : filtersError ? (
+            <aside>Не удалось загрузить фильтры</aside>
+          ) : (
+            <Sidebar
+              specializations={specializations}
+              skills={skills}
+              filters={filters}
+              onChange={handleFiltersChange}
+            />
+          )}
         </div>
       </div>
     </main>
