@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "./styles.module.css";
-import arrowOpen from '../../assets/icon/accordeon-down.png'
-import arrowClose from '../../assets/icon/accordeon-up.png'
+import arrowOpen from "../../assets/icon/accordeon-down.png";
+import arrowClose from "../../assets/icon/accordeon-up.png";
 
 const QuestionCard = ({ question }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,16 +12,13 @@ const QuestionCard = ({ question }) => {
 
   return (
     <article className={styles.card}>
-      {/* Заголовок карточки */}
       <button
         className={styles.question}
         onClick={toggleAnswer}
         type="button"
         aria-expanded={isOpen}
       >
-        <span className={styles.title}>
-          {question.title}
-        </span>
+        <span className={styles.title}>{question.title}</span>
 
         <img
           className={styles.arrow}
@@ -30,11 +27,8 @@ const QuestionCard = ({ question }) => {
         />
       </button>
 
-      {/* Содержимое открытой карточки */}
       {isOpen && (
         <div className={styles.details}>
-
-          {/* Рейтинг, сложность и меню */}
           <div className={styles.meta}>
             <div className={styles.badges}>
               <div className={styles.badge}>
@@ -57,7 +51,6 @@ const QuestionCard = ({ question }) => {
             </button>
           </div>
 
-          {/* Изображение */}
           {question.imageSrc && (
             <img
               className={styles.exampleImage}
@@ -66,20 +59,15 @@ const QuestionCard = ({ question }) => {
             />
           )}
 
-          {/* Текстовый пример кода */}
           {question.code && (
             <pre className={styles.code}>
               <code>{question.code}</code>
             </pre>
           )}
 
-          {/* Развёрнутый ответ */}
           {question.longAnswer && (
-            <div className={styles.answer}>
-              {question.longAnswer}
-            </div>
+            <div className={styles.answer}>{question.longAnswer}</div>
           )}
-
         </div>
       )}
     </article>

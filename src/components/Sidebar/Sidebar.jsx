@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import styles from "./styles.module.css";
 
@@ -12,15 +11,9 @@ const complexityOptions = [
 const ratingOptions = [1, 2, 3, 4, 5];
 const statusOptions = ["Изученные", "Не изученные", "Все"];
 
-const Sidebar = ({
-  specializations = [],
-  skills = [],
-  filters,
-  onChange,
-}) => {
+const Sidebar = ({ specializations = [], skills = [], filters, onChange }) => {
   const [selectedStatus, setSelectedStatus] = useState("Все");
-  const [showAllSpecializations, setShowAllSpecializations] =
-    useState(false);
+  const [showAllSpecializations, setShowAllSpecializations] = useState(false);
   const [showAllSkills, setShowAllSkills] = useState(false);
 
   const updateFilter = (name, value) => {
@@ -44,9 +37,7 @@ const Sidebar = ({
     ? specializations
     : specializations.slice(0, 5);
 
-  const visibleSkills = showAllSkills
-    ? skills
-    : skills.slice(0, 8);
+  const visibleSkills = showAllSkills ? skills : skills.slice(0, 8);
 
   return (
     <aside className={styles.sidebar}>
@@ -70,9 +61,7 @@ const Sidebar = ({
               key={item.id}
               type="button"
               className={`${styles.filterButton} ${
-                filters.specializationId.includes(item.id)
-                  ? styles.active
-                  : ""
+                filters.specializationId.includes(item.id) ? styles.active : ""
               }`}
               onClick={() => toggleOption("specializationId", item.id)}
             >
@@ -85,9 +74,7 @@ const Sidebar = ({
           <button
             type="button"
             className={styles.showAll}
-            onClick={() =>
-              setShowAllSpecializations((prev) => !prev)
-            }
+            onClick={() => setShowAllSpecializations((prev) => !prev)}
           >
             {showAllSpecializations ? "Скрыть" : "Посмотреть все"}
           </button>
@@ -139,10 +126,7 @@ const Sidebar = ({
                   isActive ? styles.active : ""
                 }`}
                 onClick={() =>
-                  updateFilter(
-                    "complexity",
-                    isActive ? [] : item.value
-                  )
+                  updateFilter("complexity", isActive ? [] : item.value)
                 }
               >
                 {item.label}
@@ -164,10 +148,7 @@ const Sidebar = ({
                 filters.rate.includes(item) ? styles.active : ""
               }`}
               onClick={() =>
-                updateFilter(
-                  "rate",
-                  filters.rate.includes(item) ? [] : [item]
-                )
+                updateFilter("rate", filters.rate.includes(item) ? [] : [item])
               }
             >
               {item}

@@ -1,4 +1,4 @@
-import api from "./api"
+import api from "./api";
 
 export const getQuestions = async ({
   page = 1,
@@ -16,9 +16,7 @@ export const getQuestions = async ({
       limit,
       titleOrDescription: titleOrDescription || undefined,
       skills: skills?.length ? skills.join(",") : undefined,
-      complexity: complexity?.length
-        ? complexity.join(",")
-        : undefined,
+      complexity: complexity?.length ? complexity.join(",") : undefined,
       rate: rate?.length ? rate.join(",") : undefined,
       specializationId: specializationId?.length
         ? specializationId.join(",")
@@ -35,30 +33,30 @@ export const getSpecializations = async ({
   limit = 100,
   title,
 } = {}) => {
-  const response = await api.get('/specializations', {
+  const response = await api.get("/specializations", {
     params: {
       page,
       limit,
       title,
-    }
-  })
-  return response.data
-}
+    },
+  });
+  return response.data;
+};
 
 export const getSkills = async ({
-    page = 1,
+  page = 1,
   limit = 100,
   title,
   specializations,
 } = {}) => {
-  const response = await api.get('/skills', {
-        params: {
+  const response = await api.get("/skills", {
+    params: {
       page,
       limit,
       title,
       specializations,
-    }
-  })
+    },
+  });
 
-  return response.data
-}
+  return response.data;
+};

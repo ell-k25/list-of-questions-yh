@@ -59,14 +59,20 @@ const QuestionsPage = () => {
   const {
     specializations,
     skills,
-    loading: filtersLoading, // почему подчеркивается красным
-    error: filtersError, // почему подчеркивается красным
+    loading: filtersLoading,
+    error: filtersError,
   } = useFiltersData();
 
   const totalPages = Math.ceil(total / limit);
 
   const handleFiltersChange = (update) => {
     setFilters(update);
+    setPage(1);
+  };
+
+  const handleResetFilters = () => {
+    setFilters(initialFilters);
+    setDebouncedSearch("");
     setPage(1);
   };
 
@@ -85,18 +91,38 @@ const QuestionsPage = () => {
             ) : (
               <>
                 <h2 className={styles.pageTitle}>Вопросы</h2>
+                {total === 0 ? (
+                  <div className={styles.emptyState}>
+                    <div className={styles.emptyStateContent}>
+                      <h3>К сожалению, по запросу ничего не найдено.</h3>
+                      <p>
+                        Попробуйте изменить запрос или воспользуйтесь нашими
+                        категориями.
+                      </p>
+                      <button
+                        type="button"
+                        className={styles.resetButton}
+                        onClick={handleResetFilters}
+                      >
+                        Сбросить фильтр
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <div className={styles.questionsContainer}>
+                      <QuestionsList questions={questions} />
+                    </div>
 
-                <div className={styles.questionsContainer}>
-                  <QuestionsList questions={questions} />
-                </div>
-
-                <div className={styles.paginationWrapper}>
-                  <Pagination
-                    currentPage={page}
-                    total={totalPages}
-                    onClickPage={setPage}
-                  />
-                </div>
+                    <div className={styles.paginationWrapper}>
+                      <Pagination
+                        currentPage={page}
+                        total={totalPages}
+                        onClickPage={setPage}
+                      />
+                    </div>
+                  </>
+                )}
               </>
             )}
           </div>

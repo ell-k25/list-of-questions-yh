@@ -5,7 +5,7 @@ export function useQuestions(filters, page) {
   const [questions, setQuestions] = useState([]);
   const [total, setTotal] = useState(0);
   const [limit, setLimit] = useState(10);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {

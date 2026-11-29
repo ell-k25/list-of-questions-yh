@@ -5,13 +5,13 @@ const QuestionsSkeleton = () => {
     <div className={styles.list}>
       <div className={styles.pageTitle} />
       <div className={styles.cards}>
-      {Array.from({ length: 8 }).map((_, index) => (
-        <div className={styles.card} key={index}>
-          <div className={styles.title} />
-          <div className={styles.arrow} />
-        </div>
-      ))}
-    </div>
+        {Array.from({ length: 8 }).map((_, index) => (
+          <div className={styles.card} key={index}>
+            <div className={styles.title} />
+            <div className={styles.arrow} />
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

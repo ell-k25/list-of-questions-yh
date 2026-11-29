@@ -4,13 +4,11 @@ import paginationArrowLeft from "../../assets/icon/paginationArrowLeft.png";
 import paginationArrowRight from "../../assets/icon/paginationArrowRight.png";
 
 const Pagination = ({ currentPage, total, onClickPage }) => {
-  console.log("currentPage:", currentPage);
-  console.log("total:", total);
   const { pages, canClickPrevious, canClickNext } = getPagination(
     currentPage,
     total,
   );
-  console.log("pages:", pages);
+
   return (
     <ul className={styles.paginationList}>
       <li>
@@ -28,8 +26,8 @@ const Pagination = ({ currentPage, total, onClickPage }) => {
         <li
           key={`${page}-${index}`}
           className={`${styles.paginationItem} ${
-    currentPage === page ? styles.active : ""
-  }`}
+            currentPage === page ? styles.active : ""
+          }`}
         >
           <button
             type="button"
