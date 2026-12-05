@@ -1,20 +1,15 @@
-
 .list {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-/* Заголовок Вопросы */
 .pageTitle {
   width: 190px;
   height: 28px;
   border-radius: 6px;
-  background: #e5e5e5;
-  animation: pulse 1.5s ease-in-out infinite;
 }
 
-/* Список карточек */
 .cards {
   display: flex;
   flex-direction: column;
@@ -36,9 +31,7 @@
   box-shadow: var(--shadow);
 }
 
-/* Имитация точки слева в настоящей карточке */
-.card::before {
-  content: "";
+.dot {
   position: absolute;
   left: 24px;
   top: 50%;
@@ -47,15 +40,6 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-
-  background: #e5e5e5;
-  animation: pulse 1.5s ease-in-out infinite;
-}
-
-.title,
-.arrow {
-  background: #e5e5e5;
-  animation: pulse 1.5s ease-in-out infinite;
 }
 
 .title {
@@ -69,16 +53,6 @@
   height: 30px;
   flex-shrink: 0;
   border-radius: 5px;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.45;
-  }
 }
 
 @media (max-width: 768px) {

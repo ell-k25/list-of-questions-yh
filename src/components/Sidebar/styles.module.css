@@ -1,4 +1,3 @@
-
 .sidebar {
   width: 392px;
   flex-shrink: 0;
@@ -38,11 +37,12 @@
 
 .filterButton:hover {
   border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
 }
 
 .filterButton.active {
   border-color: var(--accent);
-  color: var(--accent);
 }
 
 .showAll {
@@ -56,7 +56,6 @@
   text-decoration: underline;
   cursor: pointer;
 }
-
 
 .search {
   position: relative;

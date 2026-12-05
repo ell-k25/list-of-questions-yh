@@ -1,13 +1,29 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import styles from "./styles.module.css";
+
 import arrowOpen from "../../assets/icon/accordeon-down.png";
 import arrowClose from "../../assets/icon/accordeon-up.png";
+import RichAnswer from "../RichAnswer/RichAnswer";
 
-const QuestionCard = ({ question }) => {
+const QuestionCard = ({ question, navigationState }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navigate = useNavigate();
 
   const toggleAnswer = () => {
     setIsOpen((prev) => !prev);
+    setIsMenuOpen(false);
+  };
+
+  const toggleMenu = () => {
+    setIsMenuOpen((prev) => !prev);
+  };
+
+  const handleDetails = () => {
+    setIsMenuOpen(false);
+    navigate(`/questions/${question.id}`, { state: navigationState });
   };
 
   return (
@@ -42,13 +58,38 @@ const QuestionCard = ({ question }) => {
               </div>
             </div>
 
-            <button
-              className={styles.menuButton}
-              type="button"
-              aria-label="Открыть меню вопроса"
-            >
-              ⋮
-            </button>
+            <div className={styles.menuWrapper}>
+              <button
+                className={styles.menuButton}
+                type="button"
+                aria-label="Открыть меню вопроса"
+                onClick={toggleMenu}
+                aria-expanded={isMenuOpen}
+              >
+                ⋮
+              </button>
+
+              {isMenuOpen && (
+                <div className={styles.dropdownMenu}>
+                  <button
+                    className={styles.menuItem}
+                    type="button"
+                    onClick={handleDetails}
+                  >
+                    Подробнее
+                  </button>
+                  <button className={styles.menuItem} type="button" disabled>
+                    Изучено
+                  </button>
+                  <button className={styles.menuItem} type="button" disabled>
+                    Заново
+                  </button>
+                  <button className={styles.menuItem} type="button" disabled>
+                    Избранное
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
 
           {question.imageSrc && (
@@ -66,7 +107,7 @@ const QuestionCard = ({ question }) => {
           )}
 
           {question.longAnswer && (
-            <div className={styles.answer}>{question.longAnswer}</div>
+            <div className={styles.answer}><RichAnswer content={question.longAnswer} /></div>
           )}
         </div>
       )}
