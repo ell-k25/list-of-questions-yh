@@ -1,0 +1,26 @@
+.navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+
+  padding: 14px;
+
+  background: var(--color-bg);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.navigation button {
+  border: none;
+  background: transparent;
+  color: var(--text-header);
+  font-size: 14px;
+  cursor: pointer;
+  margin: 15px;
+}
+
+.navigation button:disabled {
+  color: #aaa;
+  cursor: default;
+}

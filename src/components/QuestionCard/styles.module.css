@@ -1,4 +1,3 @@
-
 .card {
   position: relative;
   padding: 20px 20px 20px 40px;
@@ -17,8 +16,6 @@
   border-radius: 50%;
   background-color: var(--accent);
 }
-
-/* Заголовок */
 
 .question {
   display: flex;
@@ -47,7 +44,6 @@
   object-fit: contain;
 }
 
-/* Содержимое открытой карточки */
 
 .details {
   display: flex;
@@ -55,8 +51,6 @@
   gap: 16px;
   margin-top: 20px;
 }
-
-/* Рейтинг и сложность */
 
 .meta {
   display: flex;
@@ -96,8 +90,6 @@
   color: #ffffff;
 }
 
-/* Кнопка меню */
-
 .menuButton {
   display: flex;
   align-items: center;
@@ -112,7 +104,64 @@
   cursor: pointer;
 }
 
-/* Изображение и код */
+.menuWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.menuButton {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 24px;
+  padding: 4px 10px;
+  color: #555;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 200px;
+  padding: 10px 0;
+
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  padding: 12px 20px;
+
+  border: none;
+  background: transparent;
+
+  text-align: left;
+  font-size: 16px;
+  color: #333;
+
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.menuItem:hover:not(:disabled) {
+  background-color: #f5f5f5;
+}
+
+.menuItem:disabled {
+  color: #aaa;
+  cursor: default;
+}
 
 .exampleImage {
   display: block;
@@ -129,7 +178,6 @@
   white-space: pre-wrap;
 }
 
-/* Ответ */
 
 .answer {
   color: #303030;
@@ -137,7 +185,6 @@
   line-height: 1.6;
 }
 
-/* Адаптивность */
 
 @media (max-width: 768px) {
   .card {

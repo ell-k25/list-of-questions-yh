@@ -1,16 +1,16 @@
 import styles from "./styles.module.css";
 
-const SkeletonGroup = ({ count, widths }) => {
+const SkeletonGroup = ({ count = 5, width = "48%" }) => {
   return (
     <div className={styles.group}>
-      <div className={styles.groupTitle} />
+      <div className={`${styles.groupTitle} skeleton`} />
 
       <div className={styles.options}>
         {Array.from({ length: count }).map((_, index) => (
           <div
             key={index}
-            className={styles.option}
-            style={{ width: widths[index % widths.length] }}
+            className={`${styles.option} skeleton`}
+            style={{ width }}
           />
         ))}
       </div>
@@ -21,15 +21,12 @@ const SkeletonGroup = ({ count, widths }) => {
 const SidebarSkeleton = () => {
   return (
     <aside className={styles.sidebar}>
-      <div className={styles.heading} />
+      <div className={`${styles.heading} skeleton`} />
 
-      <SkeletonGroup count={5} widths={["48%", "48%", "48%", "48%", "48%"]} />
-
-      <SkeletonGroup count={8} widths={["31%", "31%", "31%", "31%"]} />
-
-      <SkeletonGroup count={5} widths={["23%", "23%", "23%", "23%"]} />
-
-      <SkeletonGroup count={5} widths={["22%", "22%", "22%", "22%"]} />
+      <SkeletonGroup count={5} width="48%" />
+      <SkeletonGroup count={8} width="31%" />
+      <SkeletonGroup count={5} width="23%" />
+      <SkeletonGroup count={5} width="22%" />
     </aside>
   );
 };

@@ -1,12 +1,12 @@
 import { Footer } from "./components/Footer/Footer";
 import Header from "./components/Header/Header";
-import QuestionsPage from "./pages/QuestionsPage";
+import AppRoutes from "./routes/AppRoutes";
 
 function App() {
   return (
     <>
       <Header />
-      <QuestionsPage />
+      <AppRoutes />
       <Footer />
     </>
   );

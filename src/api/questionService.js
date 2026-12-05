@@ -60,3 +60,10 @@ export const getSkills = async ({
 
   return response.data;
 };
+
+export const getQuestionById = async(id, {signal} = {}) => {
+  const response = await api.get(`/questions/public-questions/${id}`, (
+    {signal}
+  ))
+  return response.data
+}

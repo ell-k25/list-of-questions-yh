@@ -1,13 +1,14 @@
 import { useState, useEffect, useMemo } from "react";
-import QuestionsList from "../components/QuestionsList/QuestionsList";
-import { useQuestions } from "../hooks/useQuestions";
-import Pagination from "../components/Pagination/Pagination";
-import { useFiltersData } from "../hooks/useFiltersData";
-import Sidebar from "../components/Sidebar/Sidebar";
+import { useLocation } from "react-router-dom";
+import QuestionsList from "../../components/QuestionsList/QuestionsList";
+import { useQuestions } from "../../hooks/useQuestions";
+import Pagination from "../../components/Pagination/Pagination";
+import { useFiltersData } from "../../hooks/useFiltersData";
+import Sidebar from "../../components/Sidebar/Sidebar";
 
 import styles from "./styles.module.css";
-import QuestionsSkeleton from "../components/QuestionsSkeleton/QuestionsSkeleton";
-import SidebarSkeleton from "../components/SidebarSkeleton/SidebarSkeleton";
+import QuestionsSkeleton from "../../components/QuestionsSkeleton/QuestionsSkeleton";
+import SidebarSkeleton from "../../components/SidebarSkeleton/SidebarSkeleton";
 
 const initialFilters = {
   titleOrDescription: "",
@@ -18,8 +19,11 @@ const initialFilters = {
 };
 
 const QuestionsPage = () => {
-  const [page, setPage] = useState(1);
-  const [filters, setFilters] = useState(initialFilters);
+  const location = useLocation();
+  const [page, setPage] = useState(location.state?.page || 1);
+  const [filters, setFilters] = useState(
+    location.state?.filters || initialFilters,
+  );
 
   const [debouncedSearch, setDebouncedSearch] = useState(
     filters.titleOrDescription,
@@ -111,7 +115,14 @@ const QuestionsPage = () => {
                 ) : (
                   <>
                     <div className={styles.questionsContainer}>
-                      <QuestionsList questions={questions} />
+                      <QuestionsList
+                        questions={questions}
+                        navigationState={{
+                          filters: filtersForRequest,
+                          page,
+                          limit,
+                        }}
+                      />
                     </div>
 
                     <div className={styles.paginationWrapper}>
